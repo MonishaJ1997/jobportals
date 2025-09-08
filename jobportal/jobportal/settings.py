@@ -23,7 +23,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-$ya%_8!axx47pqn16ne(wu0aqkr%^er3o@3wjtt&zs7)g=f(q5'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = ["*"]
 
@@ -146,3 +146,4 @@ EMAIL_USE_TLS = True
 EMAIL_HOST_USER = "jkmonisha97@gmail.com"
 EMAIL_HOST_PASSWORD = "rsiq nbwu ijmt qvbf"
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+
