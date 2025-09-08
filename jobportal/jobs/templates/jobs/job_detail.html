@@ -1,0 +1,20 @@
+{% extends 'jobs/base.html' %}
+
+{% block content %}
+<h2>{{ object.title }}</h2>
+<p><strong>Company:</strong> {{ object.company }}</p>
+<p><strong>Location:</strong> {{ object.location }}</p>
+<p>{{ object.description }}</p>
+
+{% if user.is_authenticated %}
+    <a href="{% url 'job-apply' object.pk %}" class="btn btn-success">Apply Now</a>
+{% else %}
+    <p><a href="{% url 'admin:login' %}">Login</a> to apply for this job.</p>
+{% endif %}
+
+{% if object.employer.user == user %}
+    <hr>
+    <a href="{% url 'job-update' object.pk %}" class="btn btn-warning">Edit Job</a>
+    <a href="{% url 'job-delete' object.pk %}" class="btn btn-danger">Delete Job</a>
+{% endif %}
+{% endblock %}

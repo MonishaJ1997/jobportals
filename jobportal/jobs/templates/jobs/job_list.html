@@ -1,0 +1,45 @@
+{% extends 'jobs/base.html' %}
+
+{% block content %}
+<h2>Available Jobs</h2>
+
+<form method="get" class="row g-3 mb-3">
+    <div class="col-md-4">
+        <input type="text" name="keyword" class="form-control" placeholder="Search by keyword" value="{{ request.GET.keyword }}">
+    </div>
+    <div class="col-md-4">
+        <input type="text" name="location" class="form-control" placeholder="Search by location" value="{{ request.GET.location }}">
+    </div>
+    <div class="col-md-4">
+        <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+</form>
+
+<ul class="list-group">
+    {% for job in object_list %}
+        <li class="list-group-item">
+            <h5><a href="{% url 'job-detail' job.pk %}">{{ job.title }}</a></h5>
+            <p>{{ job.company }} - {{ job.location }}</p>
+            <small>Posted on {{ job.posted_at|date:"M d, Y" }}</small>
+        </li>
+    {% empty %}
+        <li class="list-group-item">No jobs found.</li>
+    {% endfor %}
+</ul>
+
+<div class="mt-3">
+    {% if is_paginated %}
+        <nav>
+            <ul class="pagination">
+                {% if page_obj.has_previous %}
+                    <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a></li>
+                {% endif %}
+                <li class="page-item active"><a class="page-link">{{ page_obj.number }}</a></li>
+                {% if page_obj.has_next %}
+                    <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    {% endif %}
+</div>
+{% endblock %}
